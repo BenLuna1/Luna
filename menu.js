@@ -4,12 +4,12 @@ const LUNA = {
   "contact": {
     "whatsapp": "31615949860",
     "email": "luna.bakes.ams@gmail.com",
-    "whatsappMessage": "Hi Luna, I'd like to order: "
+    "whatsappMessage": "Hi Luna, I'd like to order: Item/Quantity/Pickup date"
   },
   "orderInfo": [
     [
       "Lead time",
-      "Please order at least 2 days ahead. For larger orders please order at least 3 days ahead. "
+      "Please order at least 2 days ahead. For larger orders please order at least 4 days ahead. "
     ],
     [
       "Minimum order",
@@ -20,8 +20,8 @@ const LUNA = {
       "Amsterdam Oost"
     ],
     [
-      "Delivery",
-      "Available for an extra fee, confirmed when you order"
+      "Delivery (free in Amsterdam-oost)",
+      "Extra fee outside of oost, confirmed when you order"
     ],
     [
       "Payment",
@@ -31,10 +31,10 @@ const LUNA = {
   "menu": [
     {
       "name": "Tiramisu",
-      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked savoiardi. \nFinished with a dark chocolate collar. ",
+      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked savoiardi. \nFinished with a dark chocolate collar. \nOptionally without alcohol. ",
       "options": [
         {
-          "size": "20 cm · serves 10–12",
+          "size": "20 cm · serves 8-10",
           "price": "€62"
         },
         {
@@ -66,7 +66,7 @@ const LUNA = {
       ],
       "options": [
         {
-          "size": "20 cm · serves 10–12",
+          "size": "20 cm · serves 8-10",
           "price": "€60"
         },
         {
@@ -100,7 +100,7 @@ const LUNA = {
       "name": "Madeline",
       "unit": "box of 16",
       "price": "€27",
-      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \n\nFlavors: Plain brown butter | Lemon glaze | Chocolate Hazelnut",
+      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \n\nFlavors: Brown butter | Lemon glaze | Chocolate and Hazelnut",
       "allergens": [
         "Gluten",
         "Eggs",
@@ -119,11 +119,8 @@ const LUNA = {
         "Eggs",
         "Milk"
       ],
-      "photos": [
-        "chocolatechip.jpg"
-      ],
       "unit": "12 cookies",
-      "price": "€30"
+      "price": "€24"
     }
   ],
   "special": null,
