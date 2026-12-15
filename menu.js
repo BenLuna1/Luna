@@ -154,7 +154,7 @@ const LUNA = {
     "whatsappButton": "Order on WhatsApp",
     "emailPrompt": "Prefer email?",
     "footerNote": "Everything is baked in a home kitchen where gluten, milk, eggs, nuts and soy are handled. Please tell me about any allergies when you order.",
-    "footerLine": "Luna · Made at home",
+    "footerLine": "Luna 2026",
     "pageTitle": "Luna — Small-batch bakes",
     "pageDescription": "Luna: small-batch bakes made at home in Amsterdam. See the menu and order by WhatsApp or email."
   }
