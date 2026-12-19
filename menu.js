@@ -119,6 +119,9 @@ const LUNA = {
         "Eggs",
         "Milk"
       ],
+      "photos": [
+        "Cookies.jpg"
+      ],
       "unit": "12 cookies",
       "price": "€24"
     }
