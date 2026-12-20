@@ -40,10 +40,6 @@ const LUNA = {
         {
           "size": "16 cm · serves 6–8",
           "price": "€48"
-        },
-        {
-          "size": "8 cm · 4 mini cakes",
-          "price": "€48"
         }
       ],
       "allergens": [
@@ -71,11 +67,7 @@ const LUNA = {
         },
         {
           "size": "16 cm · serves 6–8",
-          "price": "€44"
-        },
-        {
-          "size": "8 cm · 4 mini cakes",
-          "price": "€48"
+          "price": "€46"
         }
       ],
       "photos": [
@@ -86,7 +78,7 @@ const LUNA = {
       "name": "Chocolate Marbled Loaf",
       "desc": "A classic French-inspired marble loaf with a tender, golden crumb, deep-chocolate ribbons. Finished with a chocolate ganache and cacao nibs. ",
       "unit": "each",
-      "price": "€24",
+      "price": "€22",
       "allergens": [
         "Gluten",
         "Eggs",
@@ -100,7 +92,7 @@ const LUNA = {
       "name": "Madeline",
       "unit": "box of 16",
       "price": "€27",
-      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \n\nFlavors: Brown butter | Lemon glaze | Chocolate and Hazelnut",
+      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \nFlavor options: Brown butter | Lemon glaze | Hazelnut with chocolate shell \nGluten free options: Brown butter | Lemon glaze\nFlavors: Brown butter | Lemon glaze | Chocolate and Hazelnut",
       "allergens": [
         "Gluten",
         "Eggs",
@@ -126,7 +118,7 @@ const LUNA = {
       "options": [
         {
           "size": "6 cookies",
-          "price": "€18"
+          "price": "€15"
         }
       ]
     }
