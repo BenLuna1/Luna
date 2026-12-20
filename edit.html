@@ -28,6 +28,7 @@
   input[type=text], textarea { width:100%; padding:9px 10px; border:1px solid #bdb8b0; border-radius:4px; font:inherit; color:inherit; background:#fff; }
   input[type=text]:focus, textarea:focus { outline:2px solid var(--teal); border-color:var(--teal); }
   textarea { min-height:64px; resize:vertical; }
+  textarea.ml { min-height:0; resize:none; overflow:hidden; line-height:1.4; field-sizing:content; }
   .row { display:flex; gap:10px; align-items:flex-end; }
   .row > * { flex:1; }
   .row > .x { flex:0 0 auto; }
@@ -144,6 +145,10 @@
   const field = (label, path, val, extra = "") =>
     `<label class="f"><span>${label}</span><input type="text" data-p="${path}" value="${esc(val)}" ${extra}></label>`;
 
+  const lines = v => Math.max(1, String(v ?? "").split("\n").length);
+  const line = (label, path, val, extra = "") =>
+    `<label class="f"><span>${label}</span><textarea class="ml" rows="${lines(val)}" data-p="${path}" ${extra}>${esc(val)}</textarea></label>`;
+
   const area = (label, path, val) =>
     `<label class="f"><span>${label}</span><textarea data-p="${path}">${esc(val)}</textarea></label>`;
 
@@ -154,17 +159,17 @@
       <details class="card" id="textd" ${textOpen ? "open" : ""}>
         <summary>Edit labels, button text and footer</summary>
         <div class="grp">Top of the page</div>
-        ${field("Wordmark (large name)", "text.brand", t.brand)}
-        ${field("Small line below the wordmark", "text.heroSub", t.heroSub)}
-        ${field("Link below it", "text.menuLink", t.menuLink)}
+        ${line("Wordmark (large name)", "text.brand", t.brand)}
+        ${line("Small line below the wordmark", "text.heroSub", t.heroSub)}
+        ${line("Link below it", "text.menuLink", t.menuLink)}
         <div class="grp">Menu section</div>
-        ${field("Small label", "text.menuLabel", t.menuLabel)}
-        ${field("Allergen label (before the list)", "text.allergenLabel", t.allergenLabel)}
+        ${line("Small label", "text.menuLabel", t.menuLabel)}
+        ${line("Allergen label (before the list)", "text.allergenLabel", t.allergenLabel)}
         <div class="grp">Contact</div>
-        ${field("Contact button text", "text.contactButton", t.contactButton)}
+        ${line("Contact button text", "text.contactButton", t.contactButton)}
         <div class="grp">Footer</div>
         ${area("Allergen note", "text.footerNote", t.footerNote)}
-        ${field("Bottom line", "text.footerLine", t.footerLine)}
+        ${line("Bottom line", "text.footerLine", t.footerLine)}
         <div class="grp">Browser tab</div>
         ${field("Tab title", "text.pageTitle", t.pageTitle)}
         ${field("Page description", "text.pageDescription", t.pageDescription)}
@@ -180,19 +185,19 @@
     const price = multi
       ? `${it.options.map((o, j) => `
           <div class="row">
-            ${field("Size", `${base}.options.${j}.size`, o.size)}
+            ${line("Size", `${base}.options.${j}.size`, o.size)}
             ${field("Price", `${base}.options.${j}.price`, o.price)}
             <div class="x"><button class="small danger" data-act="del-size" data-base="${base}" data-j="${j}" title="Remove size" ${it.options.length < 2 ? "disabled" : ""}>✕</button></div>
           </div>`).join("")}
          <button class="add small" data-act="add-size" data-base="${base}">+ Add a size</button>`
-      : `<div class="row">${field("Price", `${base}.price`, it.price)}${field("Unit (e.g. each, box of 6)", `${base}.unit`, it.unit)}</div>`;
+      : `<div class="row">${field("Price", `${base}.price`, it.price)}${line("Unit (e.g. each, box of 6)", `${base}.unit`, it.unit)}</div>`;
 
     return `
-      ${kind === "special" ? field("Heading above the name", `${base}.label`, it.label) : ""}
-      ${field("Name", `${base}.name`, it.name)}
+      ${kind === "special" ? line("Heading above the name", `${base}.label`, it.label) : ""}
+      ${line("Name", `${base}.name`, it.name)}
       <div class="row" style="align-items:center">
         <label class="f" style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" data-un="${base}" ${it.unavailable ? "checked" : ""}> Mark as unavailable</label>
-        ${field("Stamp text (default: Unavailable)", `${base}.stampText`, it.stampText, 'placeholder="Unavailable"')}
+        ${line("Stamp text (default: Unavailable)", `${base}.stampText`, it.stampText, 'placeholder="Unavailable"')}
       </div>
       <label class="f"><span>Description (press Enter for a new line)</span><textarea data-p="${base}.desc">${esc(it.desc)}</textarea></label>
       ${kind === "item" ? `<div class="f"><span>Photos (optional; first one shows first, visitors swipe for the rest)</span>
@@ -239,7 +244,7 @@
       <h2>Contact</h2>
       <div class="card">
         ${field("WhatsApp number (country code + number, digits only)", "contact.whatsapp", c.whatsapp)}
-        ${field("Pre-filled WhatsApp message", "contact.whatsappMessage", c.whatsappMessage)}
+        ${line("Pre-filled WhatsApp message", "contact.whatsappMessage", c.whatsappMessage)}
       </div>
       ${textSection()}`;
     preview();
@@ -274,6 +279,7 @@
   const form = $("form");
   form.addEventListener("input", e => {
     const t = e.target;
+    if (t.classList.contains("ml")) t.rows = lines(t.value);
     if (t.dataset.p) { set(t.dataset.p, t.value); touch(); }
   });
 
