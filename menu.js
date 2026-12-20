@@ -152,10 +152,11 @@ const LUNA = {
     "contactHeading": "Get in touch",
     "contactIntro": "The quickest way to order is a message. The button below opens WhatsApp with a ready-made note.",
     "whatsappButton": "Order on WhatsApp",
+    "contactButton": "Contact",
     "emailPrompt": "Prefer email?",
-    "footerNote": "Everything is baked where gluten, milk, eggs, nuts and soy are handled. Please tell me about any allergies when you order.\n\nContact: luna.bakes.ams@gmail.com (or click button above for WhatsApp)",
+    "footerNote": "Everything is baked where gluten, milk, eggs, nuts and soy are handled. Please tell me about any allergies when you order.\n\nContact: luna.bakes.ams@gmail.com (or click the Contact button above for WhatsApp)",
     "footerLine": "Luna 2026",
-    "pageTitle": "Luna — Small-batch bakes",
+    "pageTitle": "Luna",
     "pageDescription": "Luna: small-batch bakes made at home in Amsterdam. See the menu and order by WhatsApp or email."
   }
 };
