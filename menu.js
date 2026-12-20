@@ -31,7 +31,7 @@ const LUNA = {
   "menu": [
     {
       "name": "Tiramisu",
-      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked savoiardi. \nFinished with a dark chocolate collar. \nOptionally without alcohol. ",
+      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked savoiardi. \nFinished with a dark chocolate collar.  ",
       "options": [
         {
           "size": "20 cm · serves 8-10",
@@ -39,10 +39,10 @@ const LUNA = {
         },
         {
           "size": "16 cm · serves 6–8",
-          "price": "€45"
+          "price": "€48"
         },
         {
-          "size": "8 cm · double/double serving (4 count)",
+          "size": "8 cm · 4 mini cakes",
           "price": "€48"
         }
       ],
@@ -71,10 +71,10 @@ const LUNA = {
         },
         {
           "size": "16 cm · serves 6–8",
-          "price": "€42"
+          "price": "€44"
         },
         {
-          "size": "8 cm · single/double serving (4 count)",
+          "size": "8 cm · 4 mini cakes",
           "price": "€48"
         }
       ],
@@ -113,17 +113,22 @@ const LUNA = {
     },
     {
       "name": "Chocolate Chip Cookie",
-      "desc": "Chocolate chip cookies with crisp, golden-brown edges, a soft and gooey center, generous pools of melted dark chocolate, and a hint of flaky salt to balance the sweetness. ",
+      "desc": "Chocolate chip cookies with crisp, golden-brown edges, a soft and gooey center, generous pools of melted dark chocolate, and a hint of flaky salt to balance the sweetness. Finished with pecan gianduja.",
       "allergens": [
         "Gluten",
         "Eggs",
         "Milk"
       ],
       "photos": [
+        "CookiesG.jpg",
         "Cookies.jpg"
       ],
-      "unit": "12 cookies",
-      "price": "€24"
+      "options": [
+        {
+          "size": "6 cookies",
+          "price": "€18"
+        }
+      ]
     }
   ],
   "special": null,
