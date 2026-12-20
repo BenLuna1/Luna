@@ -113,44 +113,20 @@
     overflow: hidden;
     margin-bottom: 24px;
   }
-  /* Faded frame: a hairline that is brightest at the top-left and dissolves toward the
-     bottom-right, with a very soft glow just inside the edge. Falls back to a plain
-     thin border in browsers without mask-composite support. */
-  .item .photo::before {
-    content: "";
-    position: absolute; inset: 0;
-    pointer-events: none;
-    box-shadow: inset 0 0 22px rgba(245, 239, 235, 0.13);
-  }
-  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-    .item .photo { border: 0; }
-    .item .photo::after {
-      content: "";
-      position: absolute; inset: 0;
-      padding: 1px;
-      pointer-events: none;
-      background: linear-gradient(135deg,
-        rgba(245, 239, 235, 0.80) 0%,
-        rgba(245, 239, 235, 0.36) 40%,
-        rgba(245, 239, 235, 0.07) 100%);
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-    }
-  }
+  /* Frosted mat: an even, soft beige band around each photo */
+  .item .photo { border: 0; padding: 9px; background: rgba(245, 239, 235, 0.22); box-shadow: inset 0 0 0 1px rgba(245, 239, 235, 0.35); }
   .item .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .item .photo span { font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--heading); opacity: 0.7; }
   /* Several photos: swipe sideways (snap), dots below, arrows on desktop hover */
-  .item .photo .track { position: absolute; inset: 0; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .item .photo .track { position: absolute; inset: 9px; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .item .photo .track::-webkit-scrollbar { display: none; }
   .item .photo .track img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-  .item .photo .dots { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; z-index: 2; }
+  .item .photo .dots { position: absolute; left: 0; right: 0; bottom: 15px; display: flex; justify-content: center; z-index: 2; }
   .item .photo .dot { width: 20px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .item .photo .dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(245,239,235,.9); box-shadow: 0 0 3px rgba(47,65,86,.55); transition: background .2s; }
   .item .photo .dot.on::before { background: #F5EFEB; }
   .item .photo .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 46px; padding: 0 0 4px; border: 0; background: rgba(47,65,86,.3); color: #F5EFEB; font: 300 26px/1 var(--sans); cursor: pointer; display: none; z-index: 2; }
-  .item .photo .prev { left: 0; } .item .photo .next { right: 0; }
+  .item .photo .prev { left: 9px; } .item .photo .next { right: 9px; }
   @media (hover: hover) and (pointer: fine) {
     .item .photo.multi:hover .nav { display: block; }
     .item .photo.at-start .prev, .item .photo.at-end .next { display: none !important; }
@@ -165,7 +141,28 @@
     padding-bottom: 12px;
     margin-bottom: 14px;
   }
-  .item h3 { font-size: 28px; }
+  .item { cursor: pointer; }
+  .item h3 { font-size: 34px; font-weight: 500; color: #FFFFFF; line-height: 1.1; }
+  .from { font-family: var(--serif); font-size: 19px; color: var(--heading); margin-top: 6px; display: block; }
+  .desc { white-space: pre-line; }
+  .item p.desc, .special p.desc, .pop p.desc { font-size: 15px; color: #E4DED8; line-height: 1.65; }
+  .item p.desc { margin: 12px 0 16px; }
+  .more { font: 500 12px/1 var(--sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--beige); background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 0 0 4px; cursor: pointer; }
+  .more:hover, .more:focus-visible { border-color: var(--beige); outline: none; }
+  dialog.pop { margin: auto; padding: 0; border: 1px solid rgba(245,239,235,.35); background: var(--teal); color: var(--beige); width: min(92vw, 440px); max-height: 90vh; overflow-y: auto; }
+  dialog.pop::backdrop { background: rgba(47,65,86,.82); }
+  dialog.pop .pop-x { position: sticky; top: 0; float: right; z-index: 4; width: 44px; height: 44px; margin-bottom: -44px; border: 0; background: none; color: #F5EFEB; font: 300 30px/1 var(--sans); cursor: pointer; text-shadow: 0 0 6px rgba(47,65,86,.6); }
+  dialog.pop .item { cursor: auto; }
+  dialog.pop .item .photo { aspect-ratio: 4 / 3; padding: 0; margin: 0; box-shadow: none; background: var(--teal-deep); }
+  dialog.pop .item .photo .track { inset: 0; } dialog.pop .item .photo .dots { bottom: 6px; }
+  dialog.pop .item .photo .prev { left: 0; } dialog.pop .item .photo .next { right: 0; }
+  dialog.pop .pop-body { padding: 24px 26px 28px; text-align: left; }
+  dialog.pop h3 { font-size: 32px; font-weight: 500; color: #FFFFFF; line-height: 1.1; }
+  dialog.pop p.desc { margin: 12px 0 0; }
+  dialog.pop .grp { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--heading); margin: 22px 0 6px; }
+  dialog.pop .sizes { margin: 0; border-top: 1px solid var(--rule); }
+  dialog.pop .allergens { margin-top: 18px; color: #E4DED8; }
+  dialog.pop .stamp { position: static; transform: none; display: inline-block; margin-top: 14px; }
   .price { font-family: var(--serif); font-size: 24px; color: var(--heading); white-space: nowrap; }
   .unit { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--heading); display: block; text-align: right; white-space: nowrap; }
   .item-top > div { flex-shrink: 0; }
@@ -225,8 +222,10 @@
     padding: 56px 40px;
     text-align: center;
   }
-  .special h3 { font-size: clamp(34px, 5vw, 48px); margin: 16px 0 14px; }
-  .special p.desc { max-width: 34em; margin: 0 auto 18px; }
+  .special { cursor: pointer; }
+  .special h3 { font-size: clamp(34px, 5vw, 48px); font-weight: 500; color: #FFFFFF; margin: 16px 0 0; }
+  .special .from { margin-top: 8px; }
+  .special p.desc { max-width: 34em; margin: 14px auto 18px; }
   .special .price { font-size: 28px; }
   .special .allergens { margin-top: 14px; }
 
@@ -313,28 +312,14 @@
     </div>
   </section>
 
-  <section id="order">
+  <section class="contact" id="contact" style="border-bottom:0;padding:80px 0 100px">
     <div class="wrap">
-      <div class="section-head">
-        <span class="label" data-t="orderLabel">How to order</span>
-      </div>
-      <div class="steps" id="steps"></div>
-      <dl class="facts" id="facts"></dl>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" style="border-bottom:0">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label" data-t="contactLabel">Order</span>
-        <h2 data-t="contactHeading">Get in touch</h2>
-      </div>
-      <p class="lead" data-t="contactIntro">The quickest way to order is a message. The button below opens WhatsApp with a ready-made note.</p>
-      <a class="btn" id="wa-btn" href="#" data-t="whatsappButton" data-umami-event="WhatsApp tap">Order on WhatsApp</a>
-      <p class="alt"><span data-t="emailPrompt">Prefer email?</span> <a id="mail-link" href="#" data-umami-event="Email tap"></a></p>
+      <a class="btn" id="wa-btn" href="#" data-t="contactButton" data-umami-event="WhatsApp tap">Contact</a>
     </div>
   </section>
 </main>
+
+<dialog class="pop" id="popDlg" aria-label="Item details"><button type="button" class="pop-x" id="popClose" aria-label="Close">&times;</button><div id="popIn"></div></dialog>
 
 <footer>
   <div class="wrap">
@@ -374,6 +359,7 @@ const ICONS = {
     contactHeading: "Get in touch",
     contactIntro: "The quickest way to order is a message. The button below opens WhatsApp with a ready-made note.",
     whatsappButton: "Order on WhatsApp",
+    contactButton: "Contact",
     emailPrompt: "Prefer email?",
     footerNote: "Everything is baked in a home kitchen where gluten, milk, eggs, nuts and soy are handled. Please tell me about any allergies when you order.",
     footerLine: "Luna · Made at home",
@@ -400,8 +386,6 @@ const ICONS = {
     const T = mergeText(t);
     allergenLabel = T.allergenLabel;
     document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T[el.dataset.t]; });
-    document.getElementById("steps").innerHTML = T.steps.map((st, i) =>
-      `<div class="step"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48">${ICONS[st.icon] || ICONS.heart}</svg></span><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div>`).join("");
     document.title = T.pageTitle;
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", T.pageDescription);
@@ -426,7 +410,7 @@ const ICONS = {
     ph.classList.toggle("at-start", k === 0); ph.classList.toggle("at-end", k === n - 1);
   }
   (function () {
-    const grid = document.getElementById("menu-grid");
+    const grid = document;
     grid.addEventListener("scroll", e => { const t = e.target; if (t.classList && t.classList.contains("track")) photoSync(t.parentElement); }, true);
     grid.addEventListener("click", e => {
       const b = e.target.closest("button"), ph = b && b.closest(".photo"), tr = ph && ph.querySelector(".track");
@@ -441,22 +425,61 @@ const ICONS = {
     });
   })();
 
+  let CUR = null;
+  const priceNum = p => { const m = String(p || "").replace(/\s/g, "").match(/\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(",", ".")) : Infinity; };
+  function fromPrice(i) {
+    if (Array.isArray(i.options) && i.options.length) {
+      if (i.options.length === 1) return i.options[0].price || "";
+      const low = i.options.reduce((a, b) => priceNum(b.price) < priceNum(a.price) ? b : a);
+      return "from " + (low.price || "");
+    }
+    return i.price || "";
+  }
+  function openPop(i) {
+    if (!i) return;
+    const multi = Array.isArray(i.options) && i.options.length;
+    const rows = multi ? i.options : [{ size: i.unit || "", price: i.price || "" }];
+    const allergens = (i.allergens || []).length ? `<p class="allergens"><b>${esc(allergenLabel)}</b>${i.allergens.map(esc).join(", ")}</p>` : "";
+    document.getElementById("popIn").innerHTML = `
+      <div class="item pop-photo">${photoBlock(i, false)}</div>
+      <div class="pop-body">
+        <h3>${esc(i.name)}</h3>
+        ${i.unavailable ? `<span class="stamp">${esc(stampText(i))}</span>` : ""}
+        ${i.desc ? `<p class="desc">${esc(i.desc)}</p>` : ""}
+        <span class="grp">${multi && rows.length > 1 ? "Sizes" : "Price"}</span>
+        ${sizesList(rows)}
+        ${allergens}
+      </div>`;
+    const dlg = document.getElementById("popDlg");
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+    try { if (window.umami && typeof umami.track === "function") umami.track("Details: " + (i.name || "item")); } catch (e) {}
+  }
+  (function () {
+    const dlg = document.getElementById("popDlg");
+    document.addEventListener("click", e => {
+      if (e.target.closest(".nav, .dot")) return;
+      const card = e.target.closest(".item[data-i], #special[data-i]");
+      if (!card || !CUR) return;
+      openPop(card.dataset.i === "s" ? CUR.special : CUR.menu[+card.dataset.i]);
+    });
+    document.getElementById("popClose").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  })();
+
   function render(L) {
     applyText(L.text);
     // Menu
-    document.getElementById("menu-grid").innerHTML = L.menu.map(i => {
-      const multi = Array.isArray(i.options) && i.options.length;
+    CUR = L;
+    document.getElementById("menu-grid").innerHTML = L.menu.map((i, n) => {
       const un = !!i.unavailable;
       return `
-      <article class="item${un ? " unavailable" : ""}">
+      <article class="item${un ? " unavailable" : ""}" data-i="${n}">
         ${photoBlock(i, un)}
-        <div class="item-top">
-          <h3>${esc(i.name)}</h3>
-          ${multi ? "" : `<div><span class="price">${esc(i.price)}</span><span class="unit">${esc(i.unit)}</span></div>`}
-        </div>
+        <h3>${esc(i.name)}</h3>
+        <span class="from">${esc(fromPrice(i))}</span>
         <p class="desc">${esc(i.desc)}</p>
-        ${multi ? sizesList(i.options) : ""}
-        ${allergenLine(i.allergens)}
+        <button type="button" class="more">Details</button>
       </article>`;
     }).join("");
 
@@ -464,29 +487,25 @@ const ICONS = {
     const sp = document.getElementById("special"), s = L.special;
     if (s) {
       sp.style.display = "";
+      sp.dataset.i = "s";
       sp.classList.toggle("unavailable", !!s.unavailable);
       sp.innerHTML = `
         <span class="label">${esc(s.label)}</span>
         ${s.unavailable ? `<div><span class="stamp">${esc(stampText(s))}</span></div>` : ""}
         <h3>${esc(s.name)}</h3>
+        <span class="from">${esc(fromPrice(s))}</span>
         <p class="desc">${esc(s.desc)}</p>
-        ${Array.isArray(s.options) && s.options.length
-          ? sizesList(s.options)
-          : `<span class="price">${esc(s.price)}</span> <span class="label" style="font-size:12px"> &middot; ${esc(s.unit)}</span>`}
-        ${allergenLine(s.allergens)}`;
+        <button type="button" class="more">Details</button>`;
     } else { sp.style.display = "none"; sp.innerHTML = ""; }
 
-    // Order facts
-    document.getElementById("facts").innerHTML =
-      L.orderInfo.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
     // Contact links
     const c = L.contact;
     document.getElementById("wa-btn").href =
       `https://wa.me/${String(c.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(c.whatsappMessage)}`;
     const m = document.getElementById("mail-link");
-    m.href = `mailto:${c.email}?subject=${encodeURIComponent("Order enquiry")}`;
-    m.textContent = c.email;
+    if (m) m.href = `mailto:${c.email}?subject=${encodeURIComponent("Order enquiry")}`;
+    if (m) m.textContent = c.email;
   }
 
   render(LUNA);
