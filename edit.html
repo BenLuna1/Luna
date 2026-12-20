@@ -103,6 +103,7 @@
     contactHeading: "Get in touch",
     contactIntro: "The quickest way to order is a message. The button below opens WhatsApp with a ready-made note.",
     whatsappButton: "Order on WhatsApp",
+    contactButton: "Contact",
     emailPrompt: "Prefer email?",
     footerNote: "Everything is baked in a home kitchen where gluten, milk, eggs, nuts and soy are handled. Please tell me about any allergies when you order.",
     footerLine: "Luna · Made at home",
@@ -151,7 +152,7 @@
     return `
       <h2>Page text</h2>
       <details class="card" id="textd" ${textOpen ? "open" : ""}>
-        <summary>Edit headings, intro text, steps and footer</summary>
+        <summary>Edit labels, button text and footer</summary>
         <div class="grp">Top of the page</div>
         ${field("Wordmark (large name)", "text.brand", t.brand)}
         ${field("Small line below the wordmark", "text.heroSub", t.heroSub)}
@@ -159,23 +160,8 @@
         <div class="grp">Menu section</div>
         ${field("Small label", "text.menuLabel", t.menuLabel)}
         ${field("Allergen label (before the list)", "text.allergenLabel", t.allergenLabel)}
-        <div class="grp">How-to-order section</div>
-        ${field("Small label", "text.orderLabel", t.orderLabel)}
-        ${t.steps.map((s, i) => `
-          <div class="card sub">
-            <div class="card-head"><strong>Step ${i + 1}</strong>
-              <button class="small danger" data-act="del-step" data-i="${i}" ${t.steps.length < 2 ? "disabled" : ""}>Remove</button></div>
-            <label class="f"><span>Icon</span><select data-p="text.steps.${i}.icon">${ICON_KEYS.map(k => `<option value="${k}" ${s.icon === k ? "selected" : ""}>${ICON_LABELS[k]}</option>`).join("")}</select></label>
-            ${field("Title", `text.steps.${i}.title`, s.title)}
-            ${area("Text", `text.steps.${i}.text`, s.text)}
-          </div>`).join("")}
-        <button class="add small" data-act="add-step">+ Add a step</button>
-        <div class="grp">Contact section</div>
-        ${field("Small label", "text.contactLabel", t.contactLabel)}
-        ${field("Heading", "text.contactHeading", t.contactHeading)}
-        ${area("Intro sentence", "text.contactIntro", t.contactIntro)}
-        ${field("WhatsApp button text", "text.whatsappButton", t.whatsappButton)}
-        ${field("Text before the email link", "text.emailPrompt", t.emailPrompt)}
+        <div class="grp">Contact</div>
+        ${field("Contact button text", "text.contactButton", t.contactButton)}
         <div class="grp">Footer</div>
         ${area("Allergen note", "text.footerNote", t.footerNote)}
         ${field("Bottom line", "text.footerLine", t.footerLine)}
@@ -208,7 +194,7 @@
         <label class="f" style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" data-un="${base}" ${it.unavailable ? "checked" : ""}> Mark as unavailable</label>
         ${field("Stamp text (default: Unavailable)", `${base}.stampText`, it.stampText, 'placeholder="Unavailable"')}
       </div>
-      <label class="f"><span>Description</span><textarea data-p="${base}.desc">${esc(it.desc)}</textarea></label>
+      <label class="f"><span>Description (press Enter for a new line)</span><textarea data-p="${base}.desc">${esc(it.desc)}</textarea></label>
       ${kind === "item" ? `<div class="f"><span>Photos (optional; first one shows first, visitors swipe for the rest)</span>
         ${(it.photos || []).map((p, j, arr) => `
           <div class="row" style="margin-bottom:6px">
@@ -250,18 +236,9 @@
         ${D.special ? itemHtml(D.special, "special", "special") : `<p class="hint">Hidden on the page.</p>`}
       </div>
 
-      <h2>Order information</h2>
-      <div class="card">
-        ${D.orderInfo.map((r, i) => `
-          <div class="row">${field("Label", `orderInfo.${i}.0`, r[0])}${field("Text", `orderInfo.${i}.1`, r[1])}
-          <div class="x"><button class="small danger" data-act="del-info" data-i="${i}" title="Remove">✕</button></div></div>`).join("")}
-        <button class="add small" data-act="add-info">+ Add a line</button>
-      </div>
-
       <h2>Contact</h2>
       <div class="card">
         ${field("WhatsApp number (country code + number, digits only)", "contact.whatsapp", c.whatsapp)}
-        ${field("Email", "contact.email", c.email)}
         ${field("Pre-filled WhatsApp message", "contact.whatsappMessage", c.whatsappMessage)}
       </div>
       ${textSection()}`;
