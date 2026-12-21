@@ -146,6 +146,8 @@
   .item { cursor: pointer; }
   .item h3 { font-size: 34px; font-weight: 500; color: #FFFFFF; line-height: 1.1; }
   .from { font-family: var(--serif); font-size: 19px; color: var(--heading); margin-top: 6px; display: block; }
+  /* Names and prices use Bodoni's small-text cut: sturdier hairlines that hold up on the teal */
+  .item h3, .special h3, dialog.pop h3, .from { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   .desc, [data-t], .item h3, .special h3, .special .label, dialog.pop h3, .sizes .size, .stamp { white-space: pre-line; }
   .item p.desc, .special p.desc, .pop p.desc { font-size: 15px; color: #E4DED8; line-height: 1.65; }
   .item p.desc { margin: 12px 0 16px; }
