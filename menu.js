@@ -31,7 +31,7 @@ const LUNA = {
   "menu": [
     {
       "name": "Tiramisu",
-      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked savoiardi. \nFinished with a dark chocolate collar.  ",
+      "desc": "Tiramisu entremet layered with mascarpone cream, espresso and cognac-soaked (freshly baked) savoiardi. \nFinished with a dark chocolate collar.  ",
       "options": [
         {
           "size": "20 cm · serves 8-10",
@@ -92,7 +92,7 @@ const LUNA = {
       "name": "Madeline",
       "unit": "box of 16",
       "price": "€27",
-      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \nFlavor options: Brown butter | Lemon glaze | Hazelnut with chocolate shell \nGluten free options: Brown butter | Lemon glaze\nFlavors: Brown butter | Lemon glaze | Chocolate and Hazelnut",
+      "desc": "Delicate, shell-shaped French sponge cake with crispy golden edges, and a tender buttery crumb. \nFlavor options: Brown butter | Lemon glaze | Hazelnut with chocolate shell \nGluten free options: Brown butter | Lemon glaze",
       "allergens": [
         "Gluten",
         "Eggs",
